@@ -10,7 +10,7 @@ const shelves: { name: string; items: Award[] }[] = [
     items: [
       { art: "gold", title: "Champion and Best in Logo", org: "DICT Startup Challenge XI, Provincial Elimination", date: "2026" },
       { art: "silver", title: "1st Runner-Up and Best in Logo", org: "DICT Startup Challenge XI, MIMAROPA Regional", date: "2026" },
-      { art: "bronze", title: "3rd Place, National IT Competition", org: "iSITE", date: "2025" },
+      { art: "bronze", title: "3rd Place, Quiz Bee", org: "2025 National IT Skills Competition by iSITE", date: "Team of three" },
     ],
   },
   {
