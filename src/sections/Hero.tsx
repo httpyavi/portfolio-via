@@ -21,7 +21,7 @@ export function Hero() {
       <div className="hero-copy">
         <h1 translate="no">Via Celis</h1>
         <p className="hero-line">UI/UX designer and front-end developer</p>
-        <p>I design mobile and web interfaces in Figma. One of them is SAKAY, a tricycle booking platform for Calapan City.</p>
+        <p>I’m a UI/UX designer who turns ideas into playful, easy-to-use web and mobile interfaces.</p>
         <p className="links">
           <a className="btn" href="#work">See my work</a>
           <a className="btn ghost" href="#contact">Get in touch</a>
