@@ -25,7 +25,7 @@ Pixelify Sans for short headings and navigation, Figtree for everything else, bo
 
 ## Publishing
 
-GitHub Pages has to serve the built `dist/` folder, not the repository root.
+Hosted as a Render static site at https://viacelis.onrender.com (build `npm ci && npm run build`, publish `dist`).
 
 ## Contact form
 
