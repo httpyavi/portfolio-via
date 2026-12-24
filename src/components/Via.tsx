@@ -69,6 +69,7 @@ export function Via({ mood = "idle", hop = false, className = "" }: { mood?: Moo
   };
 
   useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
     const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.4 });
     io.observe(ref.current!);
     return () => io.disconnect();

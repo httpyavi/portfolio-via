@@ -550,3 +550,17 @@ dialog form { display: flex; justify-content: flex-end; margin-bottom: .5rem; }
 }
 @keyframes shine { from { background-position: 150% 0; } to { background-position: -50% 0; } }
 @keyframes nudge { 50% { transform: translateY(-4px); } }
+
+/* one-time scroll reveals; only the script adds these classes */
+.reveal-wait { opacity: 0; translate: 0 32px; }
+.reveal-in { transition: opacity .55s ease, translate .55s cubic-bezier(.2, .7, .2, 1); }
+@media (prefers-reduced-motion: reduce), print { .reveal-wait { opacity: 1; translate: none; } }
+
+/* a card rises under the pointer, a button gives when pressed */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card-inner { transition: transform .55s cubic-bezier(.4, .1, .2, 1), translate .2s ease; }
+  .card:hover .card-inner { translate: 0 -10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn:not(:disabled):active { scale: .93; }
+}

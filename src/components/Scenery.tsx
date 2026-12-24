@@ -29,7 +29,7 @@ export function usePauseOffscreen<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || !("IntersectionObserver" in window)) return;
     const watch = new IntersectionObserver(([entry]) => el.toggleAttribute("data-idle", !entry.isIntersecting));
     watch.observe(el);
     return () => watch.disconnect();

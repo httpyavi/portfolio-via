@@ -30,25 +30,25 @@ export function Hero() {
 
       <div className="scene" style={{ "--h": h } as React.CSSProperties} aria-hidden="true">
         <PixelCanvas w={w} h={110} draw={stars} time="day" className="hero-stars" />
-        <div className="orb sun" data-speed="90"><PixelCanvas w={44} h={44} draw={celestial} /></div>
-        <div className="orb moon" data-speed="90"><PixelCanvas w={44} h={44} draw={celestial} time="night" /></div>
+        <div className="orb sun" data-speed="170"><PixelCanvas w={44} h={44} draw={celestial} /></div>
+        <div className="orb moon" data-speed="170"><PixelCanvas w={44} h={44} draw={celestial} time="night" /></div>
         {[1, 2, 3].map((n) => (
           <div key={n} className={`cloud cloud-${n}`}>
             {/* drift is on the outer box, scroll parallax on the inner one */}
-            <div className="cloud-lift" data-speed={[150, 100, 180][n - 1]}>
+            <div className="cloud-lift" data-speed={[270, 200, 300][n - 1]}>
               <PixelCanvas w={52} h={24} draw={cloud} />
               <PixelCanvas w={52} h={24} draw={cloud} time="night" className="at-night" />
             </div>
           </div>
         ))}
-        <DayNight w={w} h={h} draw={art.peaks} speed={130} />
-        <DayNight w={w} h={h} draw={art.hills} speed={72} />
-        <div className="land-group" data-speed="16">
+        <DayNight w={w} h={h} draw={art.peaks} speed={240} />
+        <DayNight w={w} h={h} draw={art.hills} speed={120} />
+        <div className="land-group" data-speed="20">
           <Swaying w={w} h={h} draw={art.ground} />
           <Smoke {...(layout === "wide" ? { x: 108, y: 109 } : { x: 50, y: 110 })} />
           <Via mood="greet" className="hero-via" />
         </div>
-        <div className="land-group front" data-speed="-26">
+        <div className="land-group front" data-speed="-130">
           <Swaying w={w} h={h} draw={art.front} />
         </div>
       </div>

@@ -1,5 +1,6 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { startReveals } from "./reveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,7 +15,7 @@ export function startMotion(root: HTMLElement) {
     (context) => {
       const { motion, wide } = context.conditions!;
       if (!motion) return;
-      const depth = wide ? 1 : 0.3; // much gentler on phones
+      const depth = wide ? 1 : 0.55; // gentler on phones
 
       gsap.utils.toArray<HTMLElement>("[data-speed]").forEach((el) => {
         const speed = Number(el.dataset.speed) * depth;
@@ -23,19 +24,13 @@ export function startMotion(root: HTMLElement) {
         // the opening drifts away as you leave; later scenes rise into place as you arrive
         gsap.fromTo(el, { y: opening ? 0 : speed }, {
           y: opening ? speed : 0, ease: "none",
+          snap: { y: 1 }, // whole pixels keep the pixel art sharp
           scrollTrigger: {
             trigger: section,
             start: opening ? "top top" : "top bottom",
             end: opening ? "bottom top" : "bottom bottom",
             scrub: true,
           },
-        });
-      });
-
-      gsap.utils.toArray<HTMLElement>("[data-rise]").forEach((el) => {
-        gsap.from(el, {
-          y: 22, opacity: 0, duration: 0.5, ease: "power2.out", clearProps: "transform,opacity",
-          scrollTrigger: { trigger: el, start: "top 94%", once: true },
         });
       });
 
@@ -50,6 +45,8 @@ export function startMotion(root: HTMLElement) {
       across(".stroll-via", ".band");
     },
   );
+
+  const stopReveals = startReveals(root);
 
   // images, fonts and opened details change section heights
   let timer = 0;
@@ -66,5 +63,6 @@ export function startMotion(root: HTMLElement) {
     observer.disconnect();
     window.clearTimeout(timer);
     mm.revert();
+    stopReveals();
   };
 }
