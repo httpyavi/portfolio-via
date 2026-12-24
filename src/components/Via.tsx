@@ -33,7 +33,7 @@ export function ViaPortrait({ happy = false }: { happy?: boolean }) {
   return <Sprite pose="idle" blink={happy} viewBox="4 4 24 26" />;
 }
 
-/** Pixel Via waving for as long as `active` is true. Decorative, so it can sit inside a button. */
+/** Pixel Via from the waist up (her hoodie ends at row 35), waving for as long as `active` is true. Decorative, so it can sit inside a button. */
 export function WavingVia({ active }: { active: boolean }) {
   const reduced = usePrefersReducedMotion();
   const [up, setUp] = useState(false);
@@ -42,7 +42,7 @@ export function WavingVia({ active }: { active: boolean }) {
     const t = window.setInterval(() => setUp((v) => !v), 420); // same pace as her other waves
     return () => window.clearInterval(t);
   }, [active, reduced]);
-  return <Sprite pose={up ? "wave2" : "wave"} />;
+  return <Sprite pose={up ? "wave2" : "wave"} viewBox="1 3 30 33" />;
 }
 
 /**

@@ -1,5 +1,7 @@
 import { useState } from "react";
+import { DayNight } from "./PixelCanvas";
 import { WavingVia } from "./Via";
+import { portraitScene } from "../art/scenery";
 
 /**
  * The photo in a pixel-art frame, like picking a character. The photo itself is untouched.
@@ -22,6 +24,7 @@ export function Portrait({ swap = false }: { swap?: boolean }) {
             // a mouse already swaps by hovering; taps and the keyboard toggle
             onClick={(e) => (e.nativeEvent as PointerEvent).pointerType !== "mouse" && setPixel((v) => !v)}
           >
+            <DayNight w={80} h={112} draw={portraitScene} className="avatar-scene" />
             <span aria-hidden="true"><WavingVia active={pixel} /></span>
           </button>
         )}

@@ -464,3 +464,20 @@ export const eveningGround = (g: Paint) => {
 };
 
 // ---------- About ----------
+
+/** Behind pixel Via in the photo frame: the same hills, grass and flowers as the opening scene. */
+export const portraitScene = (g: Paint) => {
+  hill(g, 58, 5, 17, 1.2, 5);
+  for (const [x, size] of [[6, 13], [15, 17], [66, 16], [75, 12]]) pine(g, x, 62, size, true);
+  const top = (x: number) => Math.round(70 - 3 * Math.sin(x / 19));
+  meadow(g, top, 2);
+  for (const [x, y, r] of [[8, 80, 7], [72, 78, 7]]) bush(g, x, y, r, x);
+  const part = g.part;
+  for (const bloom of ["bloomA", "bloomB"] as const) {
+    g.part = bloom;
+    g.layer.on = false;
+    for (const [x, y, n] of [[14, 92, 7], [66, 90, 8], [20, 104, 5], [62, 104, 5]]) flowers(g, x, y, n, x + y);
+  }
+  g.part = part;
+  g.layer.on = true;
+};

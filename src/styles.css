@@ -526,10 +526,27 @@ dialog form { display: flex; justify-content: flex-end; margin-bottom: .5rem; }
 .bio p { font-size: 1.1rem; }
 
 /* photo to pixel Via: an overlay exactly over the picture, so nothing moves */
-.avatar-swap { position: absolute; inset: 8px; display: flex; align-items: flex-end; justify-content: center; padding: 0 0 8%; border: 3px solid #2b1d27; border-radius: 0; background: linear-gradient(#9fd0dc 0 76%, #6f9a55 76%); opacity: 0; overflow: hidden; touch-action: manipulation; transition: opacity .35s ease; }
-.avatar-swap > span { width: 78%; aspect-ratio: 32 / 44; max-height: 82%; transform: translateY(8px) scale(.94); transition: transform .35s ease; }
-.avatar-swap svg { display: block; width: 100%; height: 100%; }
+.avatar-swap { position: absolute; inset: 8px; display: block; padding: 0; border: 3px solid #2b1d27; border-radius: 0; background: linear-gradient(#93cbe4, #cbe7de 60%); opacity: 0; overflow: hidden; touch-action: manipulation; transition: opacity .35s ease; }
+:root[data-theme="night"] .avatar-swap { background: linear-gradient(#14122b, #453763 60%); }
+.avatar-scene .pixel { left: 0; translate: none; width: 100% !important; height: 100% !important; object-fit: cover; object-position: bottom; }
+.avatar-swap > span { position: absolute; z-index: 1; bottom: 0; left: 11%; width: 78%; aspect-ratio: 30 / 33; transform: translateY(10px); transition: transform .35s ease; }
+.avatar-swap > span svg { display: block; width: 100%; height: 100%; }
 .avatar-swap[aria-pressed="true"] { opacity: 1; }
 .avatar-swap[aria-pressed="true"] > span { transform: none; }
 .avatar-swap:focus-visible { outline: 4px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .avatar-swap, .avatar-swap > span { transition: none; } }
+
+.cloud-lift { position: absolute; inset: 0; }
+
+/* small answers to the pointer on buttons and project cards; the words stay put */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn:not(.ghost):not(:disabled) { background-image: linear-gradient(110deg, transparent 42%, rgb(255 255 255 / .7) 50%, transparent 58%); background-size: 250% 100%; background-repeat: no-repeat; background-position: -50% 0; }
+  .btn:not(.ghost):not(:disabled):hover { animation: shine .65s ease-out; }
+  .to-top:hover svg { animation: nudge .5s steps(4) 2; }
+  .card-art img { transition: translate .25s ease; }
+  .card-front:hover .card-art img { translate: 0 -5px; }
+  .card-front:hover .card-art img:nth-child(2) { transition-delay: .06s; }
+  .card-front:hover .card-art img:nth-child(3) { transition-delay: .12s; }
+}
+@keyframes shine { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+@keyframes nudge { 50% { transform: translateY(-4px); } }

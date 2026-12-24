@@ -34,8 +34,11 @@ export function Hero() {
         <div className="orb moon" data-speed="90"><PixelCanvas w={44} h={44} draw={celestial} time="night" /></div>
         {[1, 2, 3].map((n) => (
           <div key={n} className={`cloud cloud-${n}`}>
-            <PixelCanvas w={52} h={24} draw={cloud} />
-            <PixelCanvas w={52} h={24} draw={cloud} time="night" className="at-night" />
+            {/* drift is on the outer box, scroll parallax on the inner one */}
+            <div className="cloud-lift" data-speed={[150, 100, 180][n - 1]}>
+              <PixelCanvas w={52} h={24} draw={cloud} />
+              <PixelCanvas w={52} h={24} draw={cloud} time="night" className="at-night" />
+            </div>
           </div>
         ))}
         <DayNight w={w} h={h} draw={art.peaks} speed={130} />
