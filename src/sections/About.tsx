@@ -35,7 +35,7 @@ export function About() {
         <h2 className="title">About me</h2>
         <div className="profile px-frame">
           <div className="profile-side">
-            <Portrait />
+            <Portrait swap />
             <div className="birthday">
               <Icon name="cake" />
               <p><span>Birthday</span> December 9</p>

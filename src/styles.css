@@ -524,3 +524,12 @@ dialog form { display: flex; justify-content: flex-end; margin-bottom: .5rem; }
   .profile-main .favorites dd { align-self: start; font-size: 1.1rem; }
 }
 .bio p { font-size: 1.1rem; }
+
+/* photo to pixel Via: an overlay exactly over the picture, so nothing moves */
+.avatar-swap { position: absolute; inset: 8px; display: flex; align-items: flex-end; justify-content: center; padding: 0 0 8%; border: 3px solid #2b1d27; border-radius: 0; background: linear-gradient(#9fd0dc 0 76%, #6f9a55 76%); opacity: 0; overflow: hidden; touch-action: manipulation; transition: opacity .35s ease; }
+.avatar-swap > span { width: 78%; aspect-ratio: 32 / 44; max-height: 82%; transform: translateY(8px) scale(.94); transition: transform .35s ease; }
+.avatar-swap svg { display: block; width: 100%; height: 100%; }
+.avatar-swap[aria-pressed="true"] { opacity: 1; }
+.avatar-swap[aria-pressed="true"] > span { transform: none; }
+.avatar-swap:focus-visible { outline: 4px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .avatar-swap, .avatar-swap > span { transition: none; } }

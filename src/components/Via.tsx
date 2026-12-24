@@ -33,6 +33,18 @@ export function ViaPortrait({ happy = false }: { happy?: boolean }) {
   return <Sprite pose="idle" blink={happy} viewBox="4 4 24 26" />;
 }
 
+/** Pixel Via waving for as long as `active` is true. Decorative, so it can sit inside a button. */
+export function WavingVia({ active }: { active: boolean }) {
+  const reduced = usePrefersReducedMotion();
+  const [up, setUp] = useState(false);
+  useEffect(() => {
+    if (!active || reduced) return;
+    const t = window.setInterval(() => setUp((v) => !v), 420); // same pace as her other waves
+    return () => window.clearInterval(t);
+  }, [active, reduced]);
+  return <Sprite pose={up ? "wave2" : "wave"} />;
+}
+
 /**
  * Mostly still. Blinks and glances now and then, hops once when she first comes into view,
  * and walks only while the page is scrolling. Click her and she waves, hops and says the next line.
